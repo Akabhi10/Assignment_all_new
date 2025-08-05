@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- Bank Bean -->
+    <bean id="bankBean" class="in.sp.beans.Bank">
+        <constructor-arg value="101"/> <!-- bankId -->
+        <constructor-arg value="State Bank of India"/> <!-- bankName -->
+    </bean>
+
+    <!-- Account Bean -->
+    <bean id="accountBean" class="in.sp.beans.Account">
+        <constructor-arg value="123456789"/> <!-- accountNumber -->
+        <constructor-arg value="Akash Rao"/> <!-- accountHolderName -->
+        <constructor-arg value="100000.50"/> <!-- balance -->
+        <constructor-arg ref="bankBean"/> <!-- reference to Bank -->
+    </bean>
+
+</beans>
